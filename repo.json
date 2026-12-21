@@ -1,0 +1,22 @@
+[
+  {
+    "Tags": [
+      "wetness",
+      "appearance",
+      "gpose"
+    ],
+    "Author": "bbsxzy",
+    "Name": "WetSkin",
+    "InternalName": "WetSkin",
+    "AssemblyVersion": "0.69.0.0",
+    "DalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "Punchline": "Beta \u2022 Dynamic wetness for skin, hair and clothing.",
+    "Description": "RC1 requires Penumbra and a dedicated individual collection. Pause appearance sync before setup and throughout testing. Other viewers may see missing clothing. Run /wetskin wizard. Use /wetskin off before disabling. Report issues on GitHub.",
+    "RepoUrl": "https://github.com/bbsxzy/WetSkin",
+    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v0.69.0-rc1/WetSkin.zip",
+    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v0.69.0-rc1/WetSkin.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false
+  }
+]
