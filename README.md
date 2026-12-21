@@ -3,11 +3,6 @@
 **Public beta · v0.69.0 RC1 · by bbsxzy**  
 WetSkin simulates wet skin, hair and clothing in FFXIV. Test how rain, immersion and movement affect water trails, droplets and drying.
 
-> [!WARNING]
-> **Pause Lightless, pSync and other appearance sync before setup and keep them paused throughout testing.** A synced viewer reported seeing a character without clothing. The cause is unresolved. Skip this beta if you need appearance sync.
->
-> This unofficial third-party plugin is experimental. [Square Enix prohibits third-party tools](https://na.finalfantasyxiv.com/lodestone/topics/detail/36c4d699763603fadd2e61482b0c5d56cb2e4547). Use carries account risk.
-
 ## Install
 
 Use a compatible Dalamud API 15 build and Penumbra. Back up your settings. Disable any development copy of WetSkin first.
@@ -22,7 +17,7 @@ Use a compatible Dalamud API 15 build and Penumbra. Back up your settings. Disab
 https://raw.githubusercontent.com/bbsxzy/WetSkin/main/repo.json
 ```
 
-Drenched is optional. No third-party textures, sculpts or personal profiles are included. Compatibility varies by material and UV layout. If a surface is missing, check `/wetskin compatibility` before retrying.
+No third-party textures, sculpts or personal profiles are included. Compatibility varies by material and UV layout. If a surface is missing, check `/wetskin compatibility` before retrying.
 
 ## Test the beta
 
@@ -32,8 +27,17 @@ Drenched is optional. No third-party textures, sculpts or personal profiles are 
 - Rotate the camera around fingertips and hair ends. Look for floating droplets. Enter and exit GPose and check that normal updates resume.
 - Compare FPS and memory in the same scene before and after extended use.
 
+## Known Issues
+
+**Appearance sync.** A synced viewer reported seeing a character without clothing. The cause is still unknown. Pause Lightless, pSync and other appearance sync tools before setup and keep them paused throughout testing.
+
 ## Stop and report
 
 Run `/wetskin off`, wait for cleanup and verify the dry appearance. Disable or uninstall WetSkin in `/xlplugins`. Remove the custom repository to stop receiving this feed. If anything is missing, keep sync paused and restart with WetSkin disabled.
 
 [Open an issue](https://github.com/bbsxzy/WetSkin/issues/new) with your version, affected surface, steps, expected and actual results, and whether turning WetSkin off restored the appearance. Reports are public. Remove character names, paths and identifiers. Never upload private mods, profiles or full logs.
+
+
+---
+
+*WetSkin is unofficial. [Square Enix prohibits third-party tools](https://na.finalfantasyxiv.com/lodestone/topics/detail/36c4d699763603fadd2e61482b0c5d56cb2e4547). Using WetSkin may put your account at risk.*
