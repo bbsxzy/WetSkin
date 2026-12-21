@@ -17,6 +17,7 @@
     "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v0.69.0-rc1/WetSkin.zip",
     "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v0.69.0-rc1/WetSkin.zip",
     "IsHide": false,
-    "IsTestingExclusive": false
+    "IsTestingExclusive": false,
+    "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png"
   }
 ]
