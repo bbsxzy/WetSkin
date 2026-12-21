@@ -1,6 +1,6 @@
 # <img src="./icon.png" width="56" height="56" align="absmiddle" alt=""> WetSkin
 
-**Public beta · v0.69.0 RC1 · by bbsxzy**  
+**Final public beta · v0.70.17 RC17 · by bbsxzy**  
 WetSkin simulates wet skin, hair and clothing in FFXIV. Test how rain, immersion and movement affect water trails, droplets and drying.
 
 ## Install
