@@ -1,0 +1,58 @@
+name: WetSkin release regression
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["WetSkin beta feed"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [repo.json, icon.png, .github/workflows/regression.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Retrieve current public feed and release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$UPSTREAM" && "$UPSTREAM" != success ]]; then echo "Feed publication failed"; exit 1; fi
+          gh api "repos/$GITHUB_REPOSITORY/contents/repo.json?ref=main" --jq .content | base64 -d > repo.json
+          gh api "repos/$GITHUB_REPOSITORY/contents/icon.png?ref=main" --jq .content | base64 -d > icon.png
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" > releases.json
+          tag=$(jq -er '[.[] | select(.draft == false and .prerelease == true and (.tag_name | test("^v[0-9]+[.][0-9]+[.][0-9]+-rc[0-9]+$")))] | max_by(.published_at) | .tag_name' releases.json)
+          jq -e --arg tag "$tag" '.[] | select(.tag_name==$tag)' releases.json > release.json
+          jq -e '[.assets[] | select(.name=="WetSkin.zip" and .size>0 and .size<16777216)] | length==1' release.json
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern WetSkin.zip
+      - name: Check both installation links, package contents and checksum
+        shell: python
+        run: |
+          import json, pathlib, hashlib, zipfile, re
+          def check(ok, reason):
+              if not ok: raise ValueError(reason)
+          def read(name): return json.loads(pathlib.Path(name).read_text())
+          m, = read("repo.json")
+          r = read("release.json")
+          a, = [v for v in r["assets"] if v["name"] == "WetSkin.zip"]
+          base = "https://github.com/bbsxzy/WetSkin"
+          link = base + "/releases/download/" + r["tag_name"] + "/WetSkin.zip"
+          check(link == a["browser_download_url"] == m["DownloadLinkInstall"] == m["DownloadLinkUpdate"], "Feed link drift")
+          check(m["RepoUrl"] == base and not m["IsHide"] and not m["IsTestingExclusive"], "Repository visibility")
+          check(m["IconUrl"] == "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png" and pathlib.Path("icon.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), "Icon missing")
+          check(re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}",m["AssemblyVersion"]) and "v"+m["AssemblyVersion"].rsplit(".",1)[0]==r["tag_name"].split("-")[0], "Version drift")
+          check(m["Author"]=="bbsxzy" and m["Name"]==m["InternalName"]=="WetSkin" and m["DalamudApiLevel"]==15, "Identity or API mismatch")
+          data = pathlib.Path("WetSkin.zip").read_bytes()
+          digest = hashlib.sha256(data).hexdigest()
+          check(a["size"]==len(data) and a["digest"]=="sha256:"+digest and digest in (r["body"] or ""), "Checksum mismatch")
+          with zipfile.ZipFile("WetSkin.zip") as z:
+              check(sorted(z.namelist())==["WetSkin.dll","WetSkin.json"], "Unexpected files")
+              check(sum(i.file_size for i in z.infolist())<16777216 and z.testzip() is None, "Invalid ZIP")
+              manifest = json.loads(z.read("WetSkin.json"))
+              for field in ("AssemblyVersion","Name","InternalName","Author","DalamudApiLevel","Description","Punchline","ApplicableVersion","Tags"):
+                  check(m[field]==manifest[field], "Manifest drift in "+field)
+              check(z.read("WetSkin.dll").startswith(b"MZ"), "Missing assembly")
+          print("Verified",r["tag_name"],digest)
