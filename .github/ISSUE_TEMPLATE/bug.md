@@ -8,6 +8,9 @@ Please remove character names, paths and account identifiers. Never upload priva
 
 **WetSkin version and Dalamud API**
 
+**Rendering mode, redraw mode and test ID**
+See the [beta guide](https://github.com/bbsxzy/WetSkin/blob/main/BETA.md). Note any pending reload and whether you were in GPose.
+
 **Affected surface or feature**  
 Include the type of body, sculpt or garment if relevant.
 
@@ -22,4 +25,4 @@ Include the type of body, sculpt or garment if relevant.
 **Did /wetskin off restore your appearance?**
 
 **Optional evidence**  
-Redacted screenshot, short error excerpt, or FPS and memory measurements in the same location.
+Reviewed and redacted `/wetskin report` captured during the issue, screenshot, short error excerpt, or FPS and memory measurements in the same location.
