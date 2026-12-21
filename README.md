@@ -3,6 +3,8 @@
 **Final public beta · v0.70.17 RC17 · by bbsxzy**  
 WetSkin simulates wet skin, hair and clothing in FFXIV. Test how rain, immersion and movement affect water trails, droplets and drying.
 
+[Beta test guide and compatibility tracker](BETA.md) · [Share a compatibility result](https://github.com/bbsxzy/WetSkin/issues/new?template=compatibility.md)
+
 ## Install
 
 Use a compatible Dalamud API 15 build and Penumbra. Back up your settings. Disable any development copy of WetSkin first.
