@@ -1,4 +1,4 @@
-# WetSkin
+# <img src="./icon.png" width="56" height="56" align="absmiddle" alt=""> WetSkin
 
 **Public beta · v0.69.0 RC1 · by bbsxzy**  
 WetSkin simulates wet skin, hair and clothing in FFXIV. Test how rain, immersion and movement affect water trails, droplets and drying.
@@ -21,6 +21,8 @@ No third-party textures, sculpts or personal profiles are included. Compatibilit
 
 ## Test the beta
 
+[View the latest builds](https://github.com/bbsxzy/WetSkin/releases) · [Submit a beta report](https://github.com/bbsxzy/WetSkin/issues/new?template=bug.md)
+
 - Start dry. Walk into shallow water, sit, stand and walk out. Watch the waterline and gradual drying.
 - Try rain and perspiration. Check for striped hair, square fabric patches, neck seams or dark facial areas.
 - Change outfits while wet. Check each garment, then teleport and repeat. Watch for unexpected redraws and missing clothing.
@@ -36,7 +38,6 @@ No third-party textures, sculpts or personal profiles are included. Compatibilit
 Run `/wetskin off`, wait for cleanup and verify the dry appearance. Disable or uninstall WetSkin in `/xlplugins`. Remove the custom repository to stop receiving this feed. If anything is missing, keep sync paused and restart with WetSkin disabled.
 
 [Open an issue](https://github.com/bbsxzy/WetSkin/issues/new) with your version, affected surface, steps, expected and actual results, and whether turning WetSkin off restored the appearance. Reports are public. Remove character names, paths and identifiers. Never upload private mods, profiles or full logs.
-
 
 ---
 
