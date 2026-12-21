@@ -40,5 +40,3 @@ Run `/wetskin off`, wait for cleanup and verify the dry appearance. Disable or u
 [Open an issue](https://github.com/bbsxzy/WetSkin/issues/new) with your version, affected surface, steps, expected and actual results, and whether turning WetSkin off restored the appearance. Reports are public. Remove character names, paths and identifiers. Never upload private mods, profiles or full logs.
 
 ---
-
-*WetSkin is unofficial. [Square Enix prohibits third-party tools](https://na.finalfantasyxiv.com/lodestone/topics/detail/36c4d699763603fadd2e61482b0c5d56cb2e4547). Using WetSkin may put your account at risk.*
