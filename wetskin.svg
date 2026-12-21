@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <title>WetSkin</title>
+ <defs>
+  <linearGradient id="bg" x2=".7" y2="1"><stop stop-color="#124453"/><stop offset="1" stop-color="#061120"/></linearGradient>
+  <linearGradient id="sea" x1="0" x2=".5" y2="1"><stop stop-color="#f3ffff"/><stop offset=".48" stop-color="#58f3d6"/><stop offset="1" stop-color="#008ab7"/></linearGradient>
+  <linearGradient id="foam" x2="1" y2=".4"><stop stop-color="#27c5ed"/><stop offset=".7" stop-color="#bafff5"/><stop offset="1" stop-color="white"/></linearGradient>
+ </defs>
+ <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+ <path d="M257 48C234 134 105 201 105 299C105 388 177 451 260 451C345 451 411 383 411 301C411 238 358 187 325 152C360 228 351 263 312 288C263 319 223 260 153 292C164 224 260 163 257 48Z" fill="url(#sea)"/>
+ <path d="M149 315C208 276 259 370 353 294C340 387 197 442 149 315Z" fill="#0a253b"/>
+ <path d="M153 326C221 365 315 344 371 268C354 352 243 444 153 326Z" fill="url(#foam)"/>
+ <path d="M344 65Q344 113 298 119Q344 122 344 173Q349 124 391 119Q349 115 344 65Z" fill="#e3ffff"/>
+ <circle cx="403" cy="162" r="11" fill="#62efdc"/>
+</svg>
