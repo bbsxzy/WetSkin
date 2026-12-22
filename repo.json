@@ -18,6 +18,9 @@
     "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v0.70.17-rc17/WetSkin.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png"
+    "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
+    "TestingAssemblyVersion": "1.1.0.11",
+    "TestingDalamudApiLevel": 15,
+    "DownloadLinkTesting": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.11/WetSkin-Alpha11-Dalamud.zip"
   }
 ]
