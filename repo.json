@@ -8,17 +8,17 @@
     "Author": "bbsxzy",
     "Name": "WetSkin",
     "InternalName": "WetSkin",
-    "AssemblyVersion": "1.1.0.15",
+    "AssemblyVersion": "1.1.0.16",
     "DalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "Punchline": "Dynamic wetness for skin, hair and clothing.",
-    "Description": "WetSkin v1.1.0 Alpha 15 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
+    "Description": "WetSkin v1.1.0 Alpha 16 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
     "RepoUrl": "https://github.com/bbsxzy/WetSkin",
-    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.15/WetSkin-Alpha15-Dalamud.zip",
-    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.15/WetSkin-Alpha15-Dalamud.zip",
+    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.16/WetSkin-Alpha16-Dalamud.zip",
+    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.16/WetSkin-Alpha16-Dalamud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
-    "Changelog": "Alpha 15 generates and reuses private body PMPs. Import once in your individual Penumbra collection for Drenched support. Includes fabric darkening, shine and independent drying. WetSkin automatic redraws are disabled."
+    "Changelog": "Alpha 16 restores skin, face, hair, clothing and Drenched texture rendering. Personal PMPs are optional. Automatic redraws remain disabled. Pause appearance sync on both clients before allowing temporary texture setup in /wetskin wizard."
   }
 ]
