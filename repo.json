@@ -8,17 +8,17 @@
     "Author": "bbsxzy",
     "Name": "WetSkin",
     "InternalName": "WetSkin",
-    "AssemblyVersion": "1.1.0.27",
+    "AssemblyVersion": "1.1.0.29",
     "DalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "Punchline": "Dynamic wetness for skin, hair and clothing.",
-    "Description": "WetSkin v1.1.0 Alpha 27 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
+    "Description": "WetSkin v1.1.0 Alpha 29 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
     "RepoUrl": "https://github.com/bbsxzy/WetSkin",
-    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.27/WetSkin-Alpha27-Dalamud.zip",
-    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.27/WetSkin-Alpha27-Dalamud.zip",
+    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.29/WetSkin-Alpha29-Dalamud.zip",
+    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.29/WetSkin-Alpha29-Dalamud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
-    "Changelog": "Run /wetskin off before updating. Alpha 27 adds seven solo checks and a partner preview under /wetskin sync → Solo testing. Includes face and remote mesh recovery, adaptive pose updates and smoother wetness transitions. Simulation cannot confirm live rendering. Public Lightless supports detection only."
+    "Changelog": "Run /wetskin off before updating. Alpha 29 improves custom face detection and recovery, explains paused face textures and speeds up Drenched blending. Matching body profiles can keep their mask family after a face rebuild. Use Recheck face textures if needed. Solo tests remain under /wetskin sync."
   }
 ]
