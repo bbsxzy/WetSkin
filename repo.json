@@ -8,17 +8,17 @@
     "Author": "bbsxzy",
     "Name": "WetSkin",
     "InternalName": "WetSkin",
-    "AssemblyVersion": "1.1.0.21",
+    "AssemblyVersion": "1.1.0.23",
     "DalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "Punchline": "Dynamic wetness for skin, hair and clothing.",
-    "Description": "WetSkin v1.1.0 Alpha 21 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
+    "Description": "WetSkin v1.1.0 Alpha 23 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
     "RepoUrl": "https://github.com/bbsxzy/WetSkin",
-    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.21/WetSkin-Alpha21-Dalamud.zip",
-    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.21/WetSkin-Alpha21-Dalamud.zip",
+    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.23/WetSkin-Alpha23-Dalamud.zip",
+    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.23/WetSkin-Alpha23-Dalamud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
-    "Changelog": "Alpha 21 improves body profile recovery and adds Recheck body materials and report 24. Public Lightless builds support detection only. Relay-free sharing requires compatible PlayerSync or the proposed Lightless Wet1 extension. Run /wetskin off before updating."
+    "Changelog": "Run /wetskin off before updating. Alpha 23 adds local texture recovery, optional relief fallback, lighter scans, smoother drying and a simpler Overview. Use Recheck local textures if setup stalls. Public Lightless builds support detection only. Relay-free sharing requires compatible PlayerSync or the proposed Lightless Wet1 extension."
   }
 ]
