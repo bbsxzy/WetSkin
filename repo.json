@@ -8,17 +8,17 @@
     "Author": "bbsxzy",
     "Name": "WetSkin",
     "InternalName": "WetSkin",
-    "AssemblyVersion": "1.1.0.17",
+    "AssemblyVersion": "1.1.0.18",
     "DalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "Punchline": "Dynamic wetness for skin, hair and clothing.",
-    "Description": "WetSkin v1.1.0 Alpha 17 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
+    "Description": "WetSkin v1.1.0 Alpha 18 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
     "RepoUrl": "https://github.com/bbsxzy/WetSkin",
-    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.17/WetSkin-Alpha17-Dalamud.zip",
-    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.17/WetSkin-Alpha17-Dalamud.zip",
+    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.18/WetSkin-Alpha18-Dalamud.zip",
+    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.18/WetSkin-Alpha18-Dalamud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
-    "Changelog": "Alpha 17 binds verified local textures without temporary Penumbra overrides. Keep PlayerSync or Lightless running during setup. Shared textures may stay dry. Recovery redraws are optional and blocked under sync protection. Please check body and outfit visibility from both screens."
+    "Changelog": "Alpha 18 adds read-only Penumbra priority and texture conflict checks, PlayerSync collection monitoring, texture restoration and redraw recovery. Run /wetskin off before updating. If an outfit or body disappears, use /wetskin sync → Appearance checks → Check texture conflicts before redrawing."
   }
 ]
