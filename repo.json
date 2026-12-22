@@ -8,17 +8,17 @@
     "Author": "bbsxzy",
     "Name": "WetSkin",
     "InternalName": "WetSkin",
-    "AssemblyVersion": "1.1.0.29",
+    "AssemblyVersion": "1.1.0.31",
     "DalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "Punchline": "Dynamic wetness for skin, hair and clothing.",
-    "Description": "WetSkin v1.1.0 Alpha 29 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
+    "Description": "WetSkin v1.1.0 Alpha 31 by bbsxzy. Dynamic rain, immersion and drying with GPose controls. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Existing approved pairs can reconnect. Run /wetskin off to restore dry textures.",
     "RepoUrl": "https://github.com/bbsxzy/WetSkin",
-    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.29/WetSkin-Alpha29-Dalamud.zip",
-    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.29/WetSkin-Alpha29-Dalamud.zip",
+    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.31/WetSkin-Alpha31-Dalamud.zip",
+    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.31/WetSkin-Alpha31-Dalamud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
-    "Changelog": "Run /wetskin off before updating. Alpha 29 improves custom face detection and recovery, explains paused face textures and speeds up Drenched blending. Matching body profiles can keep their mask family after a face rebuild. Use Recheck face textures if needed. Solo tests remain under /wetskin sync."
+    "Changelog": "Run /wetskin off before updating. Alpha 31 includes the three-step setup guide, automatic compatibility rechecks and a simpler Performance panel. Unused hair and clothing cache entries expire individually. The dry texture cache shrinks from 24 MiB to 6 MiB under texture pressure."
   }
 ]
