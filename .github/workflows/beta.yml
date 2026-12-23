@@ -25,13 +25,22 @@ jobs:
         run: |
           set -euo pipefail
           tag="${NEW_TAG:-$(jq -r '.[0].DownloadLinkInstall | split("/")[-2]' repo.json)}"
-          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-rc[0-9]+$ ]]
+          if [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.([1-9][0-9]*)$ ]]; then
+            asset="WetSkin-Alpha${BASH_REMATCH[1]}-Dalamud.zip"
+          elif [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-rc[0-9]+$ ]]; then
+            asset="WetSkin.zip"
+          else
+            echo "::error::Unsupported prerelease tag"
+            exit 1
+          fi
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > receipt.json
-          jq -e '.prerelease and (.draft | not) and ([.assets[] | select(.name=="WetSkin.zip" and .size<16777216)] | length==1)' receipt.json
-          gh release download "$tag" -p WetSkin.zip
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends librsvg2-bin
-          rsvg-convert -w 512 -h 512 -o icon.png wetskin.svg
+          jq -e --arg name "$asset" --arg tag "$tag" '.tag_name==$tag and .prerelease and (.draft | not) and ([.assets[] | select(.name==$name and .state=="uploaded" and .size>0 and .size<16777216)] | length==1)' receipt.json
+          gh release download "$tag" --pattern "$asset" --output WetSkin.zip
+          if [[ ! -s icon.png || "${{ github.event_name }}" == push ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends librsvg2-bin
+            rsvg-convert -w 512 -h 512 -o icon.png wetskin.svg
+          fi
       - name: Check asset, metadata and version progression
         shell: python
         run: |
@@ -44,12 +53,15 @@ jobs:
               return tuple(map(int,v.split('.')))
           receipt=json.loads(Path('receipt.json').read_text())
           tag=receipt['tag_name']
-          asset=next(a for a in receipt['assets'] if a['name']=='WetSkin.zip')
+          alpha=re.fullmatch(r'v([0-9]+[.][0-9]+[.][0-9]+)-alpha[.]([1-9][0-9]*)',tag)
+          filename=f'WetSkin-Alpha{alpha[2]}-Dalamud.zip' if alpha else 'WetSkin.zip'
+          asset=next(a for a in receipt['assets'] if a['name']==filename)
+          check(asset['size']==Path('WetSkin.zip').stat().st_size)
           sha=hashlib.sha256(Path('WetSkin.zip').read_bytes()).hexdigest()
           check(asset['digest']=='sha256:'+sha)
           if tag=='v0.69.0-rc1': check(sha=='45480c4b5e67055aa9269e2ea2fb9d11e9f5ce1caa588941008ea31be8c92069')
           base='https://github.com/bbsxzy/WetSkin'
-          url=base+'/releases/download/'+tag+'/WetSkin.zip'
+          url=base+'/releases/download/'+tag+'/'+filename
           check(url==asset['browser_download_url'])
           with zipfile.ZipFile('WetSkin.zip') as z:
               check(sorted(z.namelist())==['WetSkin.dll','WetSkin.json'])
@@ -62,6 +74,9 @@ jobs:
           check(m['DalamudApiLevel']==15 and m['ApplicableVersion']=='any')
           check('preview' not in (m['Punchline']+m['Description']).lower())
           check(tag.split('-')[0]=='v'+m['AssemblyVersion'].rsplit('.',1)[0])
+          if alpha:
+              check(m['AssemblyVersion']==alpha[1]+'.'+alpha[2])
+              check('Alpha '+alpha[2]+' ' in m['Description'])
           path=Path('repo.json')
           old,=json.loads(path.read_text())
           check(ver(m['AssemblyVersion'])>ver(old['AssemblyVersion']) or
@@ -69,6 +84,12 @@ jobs:
           entry={k:m[k] for k in ('Tags','Author','Name','InternalName','AssemblyVersion','DalamudApiLevel','ApplicableVersion','Punchline','Description')}
           entry.update(RepoUrl=base,DownloadLinkInstall=url,DownloadLinkUpdate=url,IsHide=False,IsTestingExclusive=False,
                        IconUrl='https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png')
+          if alpha:
+              entry['Description']=f"WetSkin v{alpha[1]} Alpha {alpha[2]} by bbsxzy. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Run /wetskin off to restore dry textures."
+              entry['Changelog']=f"Run /wetskin off before updating. Alpha {alpha[2]} release notes are available on GitHub."
+              if m['AssemblyVersion']==old['AssemblyVersion']:
+                  for field in ('Description','Changelog'):
+                      if field in old: entry[field]=old[field]
           path.write_text(json.dumps([entry],indent=2)+'\n')
           print('Verified',tag,sha)
       - name: Compare assembly identity without loading plugin code
