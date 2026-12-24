@@ -87,6 +87,9 @@ jobs:
           if alpha:
               entry['Description']=f"WetSkin v{alpha[1]} Alpha {alpha[2]} by bbsxzy. Start with /wetskin wizard in a dedicated individual Penumbra collection. Experimental multiplayer requires mutual approval. Run /wetskin off to restore dry textures."
               entry['Changelog']=f"Run /wetskin off before updating. Alpha {alpha[2]} release notes are available on GitHub."
+              if m['Description'].startswith("Local-only Alpha "):
+                  entry['Description']=entry['Description'].replace('Experimental multiplayer requires mutual approval.', 'Local only. WetSkin multiplayer and redraws are temporarily disabled.')
+                  entry['Changelog']+=' WetSkin multiplayer and redraws are paused in this build.'
               if m['AssemblyVersion']==old['AssemblyVersion']:
                   for field in ('Description','Changelog'):
                       if field in old: entry[field]=old[field]
