@@ -8,17 +8,17 @@
     "Author": "bbsxzy",
     "Name": "WetSkin",
     "InternalName": "WetSkin",
-    "AssemblyVersion": "1.1.0.45",
+    "AssemblyVersion": "1.1.0.46",
     "DalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "Punchline": "Dynamic wetness for skin, hair and clothing.",
-    "Description": "WetSkin v1.1.0 Alpha 45 by bbsxzy. Start with /wetskin wizard in a dedicated individual Penumbra collection. Local only. WetSkin multiplayer and redraws are temporarily disabled. Run /wetskin off to restore dry textures.",
+    "Description": "WetSkin v1.1.0 Alpha 46 by bbsxzy. Start with /wetskin wizard in a dedicated individual Penumbra collection. Local only. WetSkin multiplayer and redraws are temporarily disabled. Run /wetskin off to restore dry textures.",
     "RepoUrl": "https://github.com/bbsxzy/WetSkin",
-    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.45/WetSkin-Alpha45-Dalamud.zip",
-    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.45/WetSkin-Alpha45-Dalamud.zip",
+    "DownloadLinkInstall": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.46/WetSkin-Alpha46-Dalamud.zip",
+    "DownloadLinkUpdate": "https://github.com/bbsxzy/WetSkin/releases/download/v1.1.0-alpha.46/WetSkin-Alpha46-Dalamud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
-    "Changelog": "Run /wetskin off before updating. Alpha 45 release notes are available on GitHub. WetSkin multiplayer and redraws are paused in this build."
+    "Changelog": "Run /wetskin off before updating. Alpha 46 release notes are available on GitHub. WetSkin multiplayer and redraws are paused in this build."
   }
 ]
