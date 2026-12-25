@@ -19,6 +19,10 @@
     "IsHide": false,
     "IsTestingExclusive": false,
     "IconUrl": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/icon.png",
-    "Changelog": "Run /wetskin off before updating. Alpha 50 release notes are available on GitHub. WetSkin multiplayer and redraws are paused in this build."
+    "Changelog": "Run /wetskin off before updating. Alpha 50 release notes are available on GitHub. WetSkin multiplayer and redraws are paused in this build.",
+    "TestingAssemblyVersion": "1.1.0.52",
+    "TestingDalamudApiLevel": 15,
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/bbsxzy/WetSkin/main/testing/WetSkin-Alpha52-Dalamud.zip",
+    "TestingChangelog": "Alpha 52 tests Unicode paths, missing makeup textures, independent face and body activation, and automatic profile recovery. Run /wetskin off before updating. WetSkin multiplayer and redraws remain paused."
   }
 ]
